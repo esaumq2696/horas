@@ -63,6 +63,11 @@
     font-size: 13px; color: #cbd5e1; margin-top: 8px;
     padding-top: 8px; border-top: 1px solid #334155;
   }
+  .balance-sub {
+    display: flex; justify-content: space-around; margin-top: 10px;
+    font-size: 11px; color: #94a3b8;
+  }
+  .balance-sub strong { color: #f1f5f9; font-size: 12px; display: block; }
 
   .form-row { display: flex; gap: 8px; margin-bottom: 8px; }
   .form-row > div { flex: 1; }
@@ -70,7 +75,7 @@
     display: block; font-size: 10px; color: #94a3b8; margin-bottom: 4px;
     text-transform: uppercase; letter-spacing: 0.5px;
   }
-  input[type="date"], input[type="time"], input[type="text"], select {
+  input[type="date"], input[type="time"], input[type="text"], input[type="number"], select {
     width: 100%; padding: 11px; background: #0f172a;
     border: 1px solid #334155; border-radius: 10px;
     color: #f1f5f9; font-size: 15px; font-family: inherit;
@@ -84,6 +89,38 @@
   }
   .checkbox-row input { width: 20px; height: 20px; accent-color: #22d3ee; }
   .checkbox-row span { font-size: 13px; }
+
+  .comp-box {
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .comp-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #1e293b;
+  }
+  .comp-header .title { font-size: 11px; color: #60a5fa; font-weight: 700; text-transform: uppercase; }
+  .comp-header .counter { font-size: 12px; font-weight: 700; color: #22d3ee; }
+  .comp-header .counter.warn { color: #fbbf24; }
+  .comp-header .counter.ok { color: #22c55e; }
+  .comp-list {
+    max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  }
+  .comp-item {
+    background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+    padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .comp-item.selected { border-color: #60a5fa; background: rgba(96, 165, 250, 0.12); }
+  .comp-item-left { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; }
+  .comp-item-left input { width: 18px; height: 18px; accent-color: #60a5fa; cursor: pointer; }
+  .comp-item-info { font-size: 12px; }
+  .comp-item-info .f { font-weight: 600; color: #f1f5f9; }
+  .comp-item-info .d { font-size: 10px; color: #94a3b8; }
+  .comp-item-inputs { display: flex; align-items: center; gap: 4px; }
+  .comp-item-inputs input {
+    width: 46px; padding: 5px 4px; text-align: center; font-size: 12px;
+    border-radius: 6px; background: #0f172a; border: 1px solid #475569; color: #f1f5f9;
+  }
+  .comp-item-inputs span { font-size: 11px; color: #94a3b8; }
 
   button {
     width: 100%; padding: 13px; background: #22d3ee; color: #0f172a;
@@ -114,13 +151,17 @@
   }
   .dia-row:last-child { border-bottom: none; }
   .dia-row:active { background: rgba(34, 211, 238, 0.1); }
-  .dia-row .dia-nombre { color: #94a3b8; width: 80px; font-size: 12px; }
+  .dia-row .dia-nombre { color: #94a3b8; width: 78px; font-size: 12px; }
   .dia-row .dia-horas {
     color: #e2e8f0; flex: 1; text-align: center; font-variant-numeric: tabular-nums;
   }
+  .dia-row .dia-sub { display: block; font-size: 10px; color: #60a5fa; margin-top: 2px; }
   .dia-row .dia-total {
-    color: #22d3ee; font-weight: 600; width: 75px; text-align: right;
+    color: #22d3ee; font-weight: 600; width: 78px; text-align: right;
     font-variant-numeric: tabular-nums;
+  }
+  .dia-row .dia-extra-tag {
+    display: block; font-size: 9px; color: #22c55e; font-weight: 600;
   }
   .dia-row.empty .dia-horas { color: #475569; font-style: italic; }
   .dia-row.empty .dia-total { color: #475569; }
@@ -141,6 +182,7 @@
   .resumen-linea.total .label { color: #f1f5f9; font-weight: 600; }
   .resumen-linea.total .val { color: #22d3ee; font-size: 15px; }
   .resumen-linea.banco .val { color: #22c55e; }
+  .resumen-linea.banco.neutral .val { color: #94a3b8; }
   .resumen-linea.banco.neg .val { color: #f87171; }
 
   .cal-grid {
@@ -206,16 +248,33 @@
   .mes-total-row.banco .vl { color: #22c55e; }
   .mes-total-row.banco.neg .vl { color: #f87171; }
 
+  .bolsa-item {
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px;
+  }
+  .bolsa-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .bolsa-fecha { font-weight: 700; font-size: 13px; color: #f1f5f9; }
+  .bolsa-disp { font-weight: 700; font-size: 13px; color: #22c55e; }
+  .bolsa-disp.agotado { color: #64748b; text-decoration: line-through; }
+  .bolsa-det { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+  .bolsa-usos {
+    margin-top: 6px; padding-top: 6px; border-top: 1px dashed #334155;
+    font-size: 11px; color: #60a5fa;
+  }
+
   .registro-item {
     display: flex; justify-content: space-between; align-items: center;
     padding: 11px 0; border-bottom: 1px solid #334155; font-size: 13px;
   }
   .registro-item:last-child { border-bottom: none; }
-  .registro-item .info { flex: 1; }
+  .registro-item .info { flex: 1; padding-right: 8px; }
   .registro-item .fecha { color: #f1f5f9; font-weight: 500; }
   .registro-item .detalle { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+  .registro-item .origen-tag { color: #60a5fa; font-size: 10px; margin-top: 3px; display: block; }
   .registro-item .total {
-    color: #22d3ee; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 10px;
+    color: #22d3ee; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 10px; text-align: right;
   }
   .registro-item .del {
     background: transparent; border: none; color: #f87171;
@@ -235,7 +294,7 @@
     cursor: pointer; border-radius: 0; width: auto;
   }
   .tabs button.active { color: #22d3ee; }
-  .tabs button .icon { font-size: 19px; }
+  .tabs button .icon { font-size: 18px; }
 
   .tab-content { display: none; }
   .tab-content.active { display: block; }
@@ -250,7 +309,7 @@
   }
   .toast.show { opacity: 1; }
 
-  .vacio { text-align: center; padding: 28px 18px; color: #64748b; font-size: 13px; }
+  .vacio { text-align: center; padding: 24px 14px; color: #64748b; font-size: 13px; }
 
   details summary {
     cursor: pointer; color: #94a3b8; font-size: 12px;
@@ -284,11 +343,16 @@
 
 <div class="container">
 
+  <!-- TAB HOY -->
   <div class="tab-content active" id="tab-hoy">
     <div class="card balance-main">
-      <div class="label">Banco de horas</div>
+      <div class="label">Banco de horas disponible</div>
       <div class="num" id="balanceNum">0h 00m</div>
       <div class="equiv" id="balanceEquiv">Calculando...</div>
+      <div class="balance-sub">
+        <div><strong id="statGenerado">0h 00m</strong>Generado</div>
+        <div><strong id="statCompensado">0h 00m</strong>Compensado</div>
+      </div>
     </div>
 
     <div class="card">
@@ -309,6 +373,7 @@
           </select>
         </div>
       </div>
+
       <div class="form-row" id="rowHoras">
         <div>
           <label>Entrada</label>
@@ -327,11 +392,34 @@
         <input type="checkbox" id="nocturno">
         <span>🌙 Turno nocturno (cruzó medianoche)</span>
       </label>
+
+      <!-- Sección exclusiva para Compensatorio -->
+      <div id="rowCompensatorio" style="display:none;">
+        <div class="form-row">
+          <div>
+            <label>Horas a compensar (h)</label>
+            <input type="number" id="compHoras" min="0" max="24" value="8">
+          </div>
+          <div>
+            <label>Minutos (m)</label>
+            <input type="number" id="compMinutos" min="0" max="59" value="0">
+          </div>
+        </div>
+        <div class="comp-box">
+          <div class="comp-header">
+            <span class="title">📌 Selecciona días origen</span>
+            <span class="counter" id="compCounter">0h 00m / 8h 00m</span>
+          </div>
+          <div class="comp-list" id="compDiasList"></div>
+        </div>
+      </div>
+
       <button id="btnGuardar">Guardar día</button>
       <button class="secondary" id="btnCancelar" style="display:none;">Cancelar edición</button>
     </div>
   </div>
 
+  <!-- TAB SEMANA -->
   <div class="tab-content" id="tab-semana">
     <div class="card">
       <div class="semana-nav">
@@ -344,6 +432,18 @@
     </div>
   </div>
 
+  <!-- TAB BOLSA DE EXTRAS -->
+  <div class="tab-content" id="tab-bolsa">
+    <div class="card">
+      <h2>📊 Bolsa de horas extras por día</h2>
+      <p style="font-size:12px;color:#94a3b8;margin:0 0 12px 0;">
+        Aquí ves el detalle exacto de qué días generaron horas extras (según jornada base Lun–Jue 10h, Vie 8h, Sáb/Dom 0h, en semanas &gt;48h) y cuáles ya usaste para compensar.
+      </p>
+      <div id="bolsaLista"></div>
+    </div>
+  </div>
+
+  <!-- TAB CALENDARIO -->
   <div class="tab-content" id="tab-calendario">
     <div class="card">
       <div class="cal-nav">
@@ -365,6 +465,7 @@
     </div>
   </div>
 
+  <!-- TAB HISTORIAL -->
   <div class="tab-content" id="tab-historial">
     <div class="card">
       <h2>Historial completo</h2>
@@ -384,6 +485,7 @@
     </div>
   </div>
 
+  <!-- TAB CONFIG -->
   <div class="tab-content" id="tab-config">
     <div class="card">
       <h2>Datos personales</h2>
@@ -416,7 +518,7 @@
       </div>
       <div class="form-row">
         <div>
-          <label>Horas compensatorio</label>
+          <label>Horas compensatorio def.</label>
           <input type="text" id="cfgCompensatorio">
         </div>
         <div>
@@ -450,7 +552,8 @@
 <div class="tabs">
   <button class="active" data-tab="hoy"><span class="icon">➕</span>Hoy</button>
   <button data-tab="semana"><span class="icon">📅</span>Semana</button>
-  <button data-tab="calendario"><span class="icon">🗓️</span>Calendario</button>
+  <button data-tab="bolsa"><span class="icon">🏦</span>Extras</button>
+  <button data-tab="calendario"><span class="icon">🗓️</span>Mes</button>
   <button data-tab="historial"><span class="icon">📋</span>Historial</button>
   <button data-tab="config"><span class="icon">⚙️</span>Config</button>
 </div>
@@ -471,110 +574,24 @@ const DEFAULT_CONFIG = {
 };
 let CONFIG = { ...DEFAULT_CONFIG };
 
-const STORAGE_KEY = 'controlHoras_v4';
-const CONFIG_KEY = 'controlHoras_config_v4';
+const STORAGE_KEY = 'controlHoras_v5';
+const OLD_STORAGE_KEY = 'controlHoras_v4';
+const CONFIG_KEY = 'controlHoras_config_v5';
 
-const DATOS_INICIALES = {
-  "2026-06-08": { tipo: "estimado", horasEstimadas: 52 },
-  "2026-06-15": { tipo: "estimado", horasEstimadas: 52 },
-  "2026-06-22": { tipo: "estimado", horasEstimadas: 52 },
-  "2026-06-29": { tipo: "feriado" },
-  "2026-06-30": { entrada: "10:00", salida: "21:45", comida: true, tipo: "normal", aprox: true, nota: "Estimado 11h" },
-  "2026-07-01": { entrada: "09:29", salida: "20:29", comida: true, tipo: "normal" },
-  "2026-07-02": { entrada: "10:31", salida: "21:01", comida: true, tipo: "normal" },
-  "2026-07-03": { entrada: "10:37", salida: "17:23", comida: true, tipo: "normal" },
-  "2026-07-04": { tipo: "descanso" },
-  "2026-07-05": { tipo: "descanso" },
-  "2026-07-06": { entrada: "10:27", salida: "21:52", comida: true, tipo: "normal" },
-  "2026-07-07": { entrada: "10:24", salida: "22:50", comida: true, tipo: "normal" },
-  "2026-07-08": { entrada: "11:06", salida: "00:21", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-09": { entrada: "10:22", salida: "22:06", comida: true, tipo: "normal" },
-  "2026-07-10": { entrada: "10:42", salida: "17:30", comida: true, tipo: "normal" },
-  "2026-07-11": { tipo: "descanso" },
-  "2026-07-12": { tipo: "descanso" },
-  "2026-07-13": { entrada: "10:32", salida: "22:51", comida: true, tipo: "normal" },
-  "2026-07-14": { entrada: "09:34", salida: "23:43", comida: true, tipo: "normal" },
-  "2026-07-15": { entrada: "09:26", salida: "21:20", comida: true, tipo: "normal" },
-  "2026-07-16": { entrada: "10:34", salida: "21:14", comida: true, tipo: "normal" },
-  "2026-07-17": { entrada: "09:48", salida: "17:02", comida: true, tipo: "normal" },
-  "2026-07-18": { tipo: "descanso" },
-  "2026-07-19": { tipo: "descanso" },
-  "2026-07-20": { tipo: "descanso" },
-  "2026-07-21": { entrada: "19:54", salida: "08:55", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-22": { entrada: "20:13", salida: "04:51", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-23": { entrada: "20:30", salida: "04:00", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-24": { entrada: "17:32", salida: "01:00", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-25": { entrada: "10:42", salida: "19:27", comida: true, tipo: "normal", aprox: true, nota: "Pagaron 8h netas" },
-  "2026-07-26": { tipo: "descanso" },
-  "2026-07-27": { tipo: "feriado" },
-  "2026-07-28": { tipo: "feriado" },
-  "2026-07-29": { tipo: "feriado" },
-  "2026-07-30": { entrada: "19:50", salida: "05:02", comida: true, tipo: "normal", nocturno: true },
-  "2026-07-31": { entrada: "20:15", salida: "06:45", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-01": { tipo: "descanso" },
-  "2026-08-02": { entrada: "09:02", salida: "17:47", comida: true, tipo: "normal", aprox: true, nota: "Pagaron 8h netas" },
-  "2026-08-03": { entrada: "19:45", salida: "08:13", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-04": { entrada: "20:32", salida: "07:32", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-05": { entrada: "20:35", salida: "04:20", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-06": { entrada: "20:23", salida: "03:36", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-07": { tipo: "feriado" },
-  "2026-08-08": { tipo: "descanso" },
-  "2026-08-09": { tipo: "descanso" },
-  "2026-08-10": { entrada: "20:51", salida: "08:41", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-11": { entrada: "20:30", salida: "06:34", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-12": { entrada: "20:24", salida: "04:29", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-13": { entrada: "20:29", salida: "04:00", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-14": { entrada: "18:08", salida: "01:37", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-15": { tipo: "descanso" },
-  "2026-08-16": { tipo: "descanso" },
-  "2026-08-17": { entrada: "20:45", salida: "06:34", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-18": { entrada: "18:25", salida: "05:06", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-19": { entrada: "20:26", salida: "03:56", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-20": { entrada: "18:26", salida: "03:23", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-21": { entrada: "18:22", salida: "04:21", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-22": { tipo: "descanso" },
-  "2026-08-23": { tipo: "descanso" },
-  "2026-08-24": { tipo: "descanso" },
-  "2026-08-25": { tipo: "compensatorio" },
-  "2026-08-26": { entrada: "10:19", salida: "23:35", comida: true, tipo: "normal" },
-  "2026-08-27": { entrada: "09:33", salida: "00:41", comida: true, tipo: "normal", nocturno: true },
-  "2026-08-28": { entrada: "10:39", salida: "21:53", comida: true, tipo: "normal" },
-  "2026-08-29": { entrada: "09:00", salida: "18:00", comida: true, tipo: "normal" },
-  "2026-08-30": { tipo: "descanso" },
-  "2026-08-31": { entrada: "10:10", salida: "22:30", comida: true, tipo: "normal", aprox: true },
-  "2026-09-01": { entrada: "09:00", salida: "21:41", comida: true, tipo: "normal" },
-  "2026-09-02": { entrada: "09:06", salida: "20:47", comida: true, tipo: "normal" },
-  "2026-09-03": { entrada: "09:11", salida: "21:38", comida: true, tipo: "normal" },
-  "2026-09-04": { entrada: "09:08", salida: "20:09", comida: true, tipo: "normal" },
-  "2026-09-05": { tipo: "descanso" },
-  "2026-09-06": { tipo: "descanso" },
-  "2026-09-07": { entrada: "20:21", salida: "08:14", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-08": { entrada: "21:10", salida: "09:20", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-09": { entrada: "20:30", salida: "09:09", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-10": { entrada: "20:20", salida: "07:35", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-11": { entrada: "18:30", salida: "05:20", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-12": { tipo: "descanso" },
-  "2026-09-13": { tipo: "descanso" },
-  "2026-09-14": { entrada: "13:10", salida: "00:19", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-15": { entrada: "09:40", salida: "22:21", comida: true, tipo: "normal" },
-  "2026-09-16": { entrada: "09:59", salida: "20:44", comida: true, tipo: "normal" },
-  "2026-09-17": { entrada: "12:33", salida: "00:50", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-18": { entrada: "12:33", salida: "20:37", comida: true, tipo: "normal" },
-  "2026-09-19": { tipo: "descanso" },
-  "2026-09-20": { tipo: "descanso" },
-  "2026-09-21": { entrada: "12:50", salida: "23:40", comida: true, tipo: "normal" },
-  "2026-09-22": { entrada: "12:25", salida: "02:17", comida: true, tipo: "normal", nocturno: true },
-  "2026-09-23": { entrada: "12:53", salida: "23:21", comida: true, tipo: "normal" },
-  "2026-09-24": { entrada: "10:24", salida: "22:40", comida: true, tipo: "normal" },
-  "2026-09-25": { entrada: "10:31", salida: "18:49", comida: true, tipo: "normal" }
-};
+// DATOS_INICIALES VACÍO PARA QUE OTROS USUARIOS EMPIECEN EN BLANCO
+const DATOS_INICIALES = {};
 
 function cargarDatos() {
   try {
-    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    let d = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (d === null) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DATOS_INICIALES));
-      return JSON.parse(JSON.stringify(DATOS_INICIALES));
+      const old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY));
+      if (old) {
+        d = { ...DATOS_INICIALES, ...old };
+      } else {
+        d = JSON.parse(JSON.stringify(DATOS_INICIALES));
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
     }
     return d;
   } catch(e) { return JSON.parse(JSON.stringify(DATOS_INICIALES)); }
@@ -598,6 +615,13 @@ function fmtHoras(minutos) {
   const h = Math.floor(minutos / 60);
   const m = minutos % 60;
   return (neg ? '-' : '') + h + 'h ' + String(m).padStart(2, '0') + 'm';
+}
+
+function fmtCorto(minutos) {
+  minutos = Math.abs(Math.round(minutos));
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  return h + 'h' + (m > 0 ? ' ' + String(m).padStart(2, '0') + 'm' : '');
 }
 
 function timeToMin(t) {
@@ -626,12 +650,10 @@ function calcularMinutos(reg) {
   if (!reg.entrada || !reg.salida) return 0;
   let e = timeToMin(reg.entrada);
   let s = timeToMin(reg.salida);
-  let brutos;
+  let brutos = s - e;
   if (reg.nocturno) {
-    brutos = s - e;
     if (brutos <= 0) brutos += 24 * 60;
   } else {
-    brutos = s - e;
     if (brutos < 0) brutos += 24 * 60;
   }
   if (brutos > CONFIG.umbralComida * 60 && reg.comida !== false) {
@@ -659,54 +681,334 @@ function diasSemana(inicio) {
   return arr;
 }
 
-function calcularBancoTotal() {
+// ==================== LÓGICA DE CÁLCULO CORREGIDA Y TRAZABILIDAD ====================
+// Jornada referencial diaria: Lun-Jue = 10h (600m), Vie = 8h (480m), Sáb/Dom = 0h
+function baseDiariaReferencial(fecha) {
+  const dow = fecha.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+  if (dow >= 1 && dow <= 4) return 10 * 60;
+  if (dow === 5) return 8 * 60;
+  return 0;
+}
+
+function obtenerMinutosCompensados(reg) {
+  if (!reg || reg.tipo !== 'compensatorio') return 0;
+  if (Array.isArray(reg.fuentes) && reg.fuentes.length > 0) {
+    return reg.fuentes.reduce((acc, f) => acc + (f.minutos || 0), 0);
+  }
+  return reg.minutosCompensados !== undefined ? reg.minutosCompensados : (CONFIG.horasCompensatorio * 60);
+}
+
+// Calcula todo el estado del banco, extras por día y consumo de compensatorios
+function calcularSistemaCompleto() {
   const semanas = {};
+  const consumoPorDia = {}; // { '2026-10-08': [{ fechaComp: '2026-12-07', minutos: 480 }] }
+
   for (const key in registros) {
     const reg = registros[key];
     if (!reg) continue;
     const fecha = parseFechaLocal(key);
     const ini = inicioSemana(fecha);
     const iniKey = fechaKey(ini);
-    if (!semanas[iniKey]) semanas[iniKey] = { total: 0, feriados: 0 };
-    semanas[iniKey].total += calcularMinutos(reg);
+    if (!semanas[iniKey]) {
+      semanas[iniKey] = {
+        iniKey,
+        dias: [],
+        totalTrabajado: 0,
+        feriados: 0,
+        faltas: 0,
+        minutosCompensadosSemana: 0
+      };
+    }
+    const min = calcularMinutos(reg);
+    semanas[iniKey].dias.push({ key, reg, fecha, min });
+    semanas[iniKey].totalTrabajado += min;
     if (reg.tipo === 'feriado') semanas[iniKey].feriados++;
+    if (reg.tipo === 'falta') semanas[iniKey].faltas++;
+    if (reg.tipo === 'compensatorio') {
+      const mComp = obtenerMinutosCompensados(reg);
+      semanas[iniKey].minutosCompensadosSemana += mComp;
+      if (Array.isArray(reg.fuentes)) {
+        reg.fuentes.forEach(f => {
+          if (!consumoPorDia[f.fechaOrigen]) consumoPorDia[f.fechaOrigen] = [];
+          consumoPorDia[f.fechaOrigen].push({ fechaComp: key, minutos: f.minutos });
+        });
+      }
+    }
   }
-  let total = 0;
-  for (const iniKey in semanas) {
+
+  let totalGenerado = 0;
+  let totalCompensado = 0;
+  let totalFaltasMin = 0;
+  const diasConExtras = {}; // Mapa por fecha de extras generadas, usadas y disponibles
+
+  const iniKeys = Object.keys(semanas).sort();
+  iniKeys.forEach(iniKey => {
     const s = semanas[iniKey];
-    const baseSemana = CONFIG.horasSemanales * 60 - (s.feriados * CONFIG.horasFeriado * 60);
-    total += s.total - baseSemana;
+    // La base efectiva semanal descuenta feriados (8h) y las horas cubiertas por compensatorio en esa semana
+    const baseEfectiva = Math.max(0,
+      CONFIG.horasSemanales * 60
+      - (s.feriados * CONFIG.horasFeriado * 60)
+      - s.minutosCompensadosSemana
+    );
+    s.baseEfectiva = baseEfectiva;
+
+    // NUEVA REGLA: Si trabajaste menos de la base efectiva, NO resta del banco (la empresa completa)
+    const extraSemana = Math.max(0, s.totalTrabajado - baseEfectiva);
+    s.extraSemana = extraSemana;
+    totalGenerado += extraSemana;
+    totalCompensado += s.minutosCompensadosSemana;
+    totalFaltasMin += s.faltas * CONFIG.horasPorDiaLibre * 60;
+
+    // Distribuir las extras reales de la semana entre los días de esa semana
+    if (extraSemana > 0) {
+      // Primero calculamos el exceso de cada día sobre su jornada habitual (Lun-Jue 10h, Vie 8h, Sáb/Dom 0h)
+      let candidatos = [];
+      let sumaExcesosDiarios = 0;
+
+      s.dias.forEach(d => {
+        if (d.reg.tipo === 'estimado') {
+          const ex = Math.max(0, d.min - baseEfectiva);
+          if (ex > 0) {
+            candidatos.push({ ...d, excesoBruto: ex });
+            sumaExcesosDiarios += ex;
+          }
+        } else if (d.reg.tipo === 'normal' && d.min > 0) {
+          const baseDia = baseDiariaReferencial(d.fecha);
+          const ex = Math.max(0, d.min - baseDia);
+          if (ex > 0) {
+            candidatos.push({ ...d, excesoBruto: ex });
+            sumaExcesosDiarios += ex;
+          }
+        }
+      });
+
+      // Asignamos las extras reales de la semana proporcionalmente (o exacto si coincide)
+      let asignado = 0;
+      candidatos.sort((a, b) => a.key.localeCompare(b.key)).forEach((c, idx) => {
+        let extraDia = 0;
+        if (idx === candidatos.length - 1) {
+          extraDia = Math.max(0, extraSemana - asignado);
+        } else if (sumaExcesosDiarios > 0) {
+          extraDia = Math.round((c.excesoBruto / sumaExcesosDiarios) * extraSemana);
+        }
+        asignado += extraDia;
+
+        const usos = consumoPorDia[c.key] || [];
+        const usado = usos.reduce((acc, u) => acc + u.minutos, 0);
+        diasConExtras[c.key] = {
+          key: c.key,
+          fecha: c.fecha,
+          reg: c.reg,
+          trabajado: c.min,
+          extraGenerada: extraDia,
+          usado: usado,
+          disponible: Math.max(0, extraDia - usado),
+          usos: usos
+        };
+      });
+    }
+  });
+
+  // También registrar en diasConExtras cualquier día que haya sido usado como fuente aunque no tuviera cálculo previo
+  for (const fKey in consumoPorDia) {
+    if (!diasConExtras[fKey] && registros[fKey]) {
+      const usos = consumoPorDia[fKey];
+      const usado = usos.reduce((acc, u) => acc + u.minutos, 0);
+      diasConExtras[fKey] = {
+        key: fKey,
+        fecha: parseFechaLocal(fKey),
+        reg: registros[fKey],
+        trabajado: calcularMinutos(registros[fKey]),
+        extraGenerada: 0,
+        usado: usado,
+        disponible: 0,
+        usos: usos
+      };
+    }
   }
-  return total;
+
+  const saldoDisponible = totalGenerado - totalCompensado - totalFaltasMin;
+  return {
+    semanas,
+    diasConExtras,
+    totalGenerado,
+    totalCompensado,
+    totalFaltasMin,
+    saldoDisponible
+  };
 }
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
+  setTimeout(() => t.classList.remove('show'), 2400);
 }
 
 function actualizarBalance() {
-  const total = calcularBancoTotal();
+  const sys = calcularSistemaCompleto();
+  const total = sys.saldoDisponible;
   const num = document.getElementById('balanceNum');
   num.textContent = fmtHoras(total);
   num.classList.toggle('neg', total < 0);
+
+  document.getElementById('statGenerado').textContent = fmtHoras(sys.totalGenerado);
+  document.getElementById('statCompensado').textContent = fmtHoras(sys.totalCompensado);
 
   const dias = total / 60 / CONFIG.horasPorDiaLibre;
   const diasEnteros = Math.floor(dias);
   const restoHoras = (dias - diasEnteros) * CONFIG.horasPorDiaLibre;
   let equiv = '';
   if (total >= 0) {
-    equiv = diasEnteros + ' día(s) libre(s)';
-    if (restoHoras > 0.1) equiv += ' + ' + fmtHoras(restoHoras * 60);
+    equiv = 'Equivale a ' + diasEnteros + ' día(s) libre(s)';
+    if (restoHoras > 0.05) equiv += ' + ' + fmtHoras(restoHoras * 60);
   } else {
-    equiv = 'Debes ' + fmtHoras(Math.abs(total));
+    equiv = 'Saldo negativo: ' + fmtHoras(Math.abs(total));
   }
   document.getElementById('balanceEquiv').textContent = equiv;
 }
 
+// ==================== FORMULARIO Y SELECTOR DE DÍAS EXTRAS ====================
 let editandoKey = null;
+
+function renderSelectorDiasCompensar(fuentesSeleccionadas = []) {
+  const sys = calcularSistemaCompleto();
+  const listaEl = document.getElementById('compDiasList');
+  const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+  // Mapear fuentes previas si estamos editando este compensatorio
+  const prevMap = {};
+  fuentesSeleccionadas.forEach(f => { prevMap[f.fechaOrigen] = f.minutos; });
+
+  const keys = Object.keys(sys.diasConExtras).sort().reverse();
+  let html = '';
+
+  keys.forEach(k => {
+    const item = sys.diasConExtras[k];
+    // Si estamos editando, sumamos lo que este mismo compensatorio ya tenía asignado de ese día
+    const yaAsignadoAqui = prevMap[k] || 0;
+    const dispReal = item.disponible + yaAsignadoAqui;
+    if (dispReal <= 0 && !yaAsignadoAqui) return;
+
+    const checked = yaAsignadoAqui > 0;
+    const hDef = checked ? Math.floor(yaAsignadoAqui / 60) : Math.floor(dispReal / 60);
+    const mDef = checked ? (yaAsignadoAqui % 60) : (dispReal % 60);
+
+    const d = item.fecha;
+    const fechaTxt = `${nombres[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+    const detTxt = item.reg.tipo === 'estimado'
+      ? `Semana estimada · Disp: ${fmtHoras(dispReal)}`
+      : `Trabajó ${fmtHoras(item.trabajado)} · Extra disp: ${fmtHoras(dispReal)}`;
+
+    html += `
+      <div class="comp-item ${checked ? 'selected' : ''}" data-origen="${k}" data-max="${dispReal}">
+        <label class="comp-item-left">
+          <input type="checkbox" class="comp-chk" ${checked ? 'checked' : ''}>
+          <div class="comp-item-info">
+            <div class="f">${fechaTxt}</div>
+            <div class="d">${detTxt}</div>
+          </div>
+        </label>
+        <div class="comp-item-inputs">
+          <input type="number" class="comp-in-h" min="0" max="24" value="${hDef}" ${checked ? '' : 'disabled'}>
+          <span>h</span>
+          <input type="number" class="comp-in-m" min="0" max="59" value="${mDef}" ${checked ? '' : 'disabled'}>
+          <span>m</span>
+        </div>
+      </div>
+    `;
+  });
+
+  if (!html) {
+    html = '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px;">No hay días con horas extras disponibles en este momento.</div>';
+  }
+  listaEl.innerHTML = html;
+
+  // Eventos dentro del selector
+  listaEl.querySelectorAll('.comp-item').forEach(row => {
+    const chk = row.querySelector('.comp-chk');
+    const inH = row.querySelector('.comp-in-h');
+    const inM = row.querySelector('.comp-in-m');
+    const maxMin = parseInt(row.dataset.max, 10);
+
+    const validarLimites = () => {
+      if (!chk.checked) return;
+      let h = parseInt(inH.value || 0, 10);
+      let m = parseInt(inM.value || 0, 10);
+      
+      // Validar minutos (0-59)
+      if (m > 59) { m = 59; inM.value = 59; }
+      if (m < 0) { m = 0; inM.value = 0; }
+      if (h < 0) { h = 0; inH.value = 0; }
+
+      let totalMin = h * 60 + m;
+      
+      // Validar que no supere el máximo disponible
+      if (totalMin > maxMin) {
+        totalMin = maxMin;
+        inH.value = Math.floor(totalMin / 60);
+        inM.value = totalMin % 60;
+      }
+      
+      actualizarContadorCompensar();
+    };
+
+    chk.onchange = () => {
+      row.classList.toggle('selected', chk.checked);
+      inH.disabled = !chk.checked;
+      inM.disabled = !chk.checked;
+      if (chk.checked) {
+        // Autocompletar con lo que falte para llegar al objetivo
+        const objetivo = (parseInt(document.getElementById('compHoras').value || 0) * 60) +
+                         parseInt(document.getElementById('compMinutos').value || 0);
+        const yaMarcado = calcularSumaMarcadaCompensar(row);
+        const falta = Math.max(0, objetivo - yaMarcado);
+        const asignar = falta > 0 ? Math.min(maxMin, falta) : maxMin;
+        inH.value = Math.floor(asignar / 60);
+        inM.value = asignar % 60;
+      }
+      validarLimites();
+      actualizarContadorCompensar();
+    };
+
+    inH.oninput = validarLimites;
+    inM.oninput = validarLimites;
+    inH.onchange = validarLimites;
+    inM.onchange = validarLimites;
+  });
+
+  actualizarContadorCompensar();
+}
+
+function calcularSumaMarcadaCompensar(excluirRow = null) {
+  let suma = 0;
+  document.querySelectorAll('#compDiasList .comp-item').forEach(row => {
+    if (row === excluirRow) return;
+    const chk = row.querySelector('.comp-chk');
+    if (chk && chk.checked) {
+      const h = parseInt(row.querySelector('.comp-in-h').value || 0, 10);
+      const m = parseInt(row.querySelector('.comp-in-m').value || 0, 10);
+      suma += (h * 60 + m);
+    }
+  });
+  return suma;
+}
+
+function actualizarContadorCompensar() {
+  const objH = parseInt(document.getElementById('compHoras').value || 0, 10);
+  const objM = parseInt(document.getElementById('compMinutos').value || 0, 10);
+  const objetivo = objH * 60 + objM;
+  const seleccionado = calcularSumaMarcadaCompensar();
+
+  const counterEl = document.getElementById('compCounter');
+  counterEl.textContent = `${fmtHoras(seleccionado)} / ${fmtHoras(objetivo)}`;
+  counterEl.className = 'counter';
+  if (seleccionado === objetivo && objetivo > 0) {
+    counterEl.classList.add('ok');
+  } else if (seleccionado > 0) {
+    counterEl.classList.add('warn');
+  }
+}
 
 function setFormFecha(key) {
   document.getElementById('fecha').value = key;
@@ -717,6 +1019,14 @@ function setFormFecha(key) {
     document.getElementById('salida').value = reg.salida || '';
     document.getElementById('comida').checked = reg.comida !== false;
     document.getElementById('nocturno').checked = !!reg.nocturno;
+
+    if (reg.tipo === 'compensatorio') {
+      const mComp = obtenerMinutosCompensados(reg);
+      document.getElementById('compHoras').value = Math.floor(mComp / 60);
+      document.getElementById('compMinutos').value = mComp % 60;
+      renderSelectorDiasCompensar(reg.fuentes || []);
+    }
+
     document.getElementById('formTitle').textContent = 'Editar: ' + key;
     document.getElementById('btnCancelar').style.display = 'block';
     editandoKey = key;
@@ -726,6 +1036,8 @@ function setFormFecha(key) {
     document.getElementById('salida').value = '';
     document.getElementById('comida').checked = true;
     document.getElementById('nocturno').checked = false;
+    document.getElementById('compHoras').value = CONFIG.horasCompensatorio;
+    document.getElementById('compMinutos').value = 0;
     document.getElementById('formTitle').textContent = 'Registrar día';
     document.getElementById('btnCancelar').style.display = 'none';
     editandoKey = null;
@@ -735,10 +1047,17 @@ function setFormFecha(key) {
 
 function actualizarVisibilidadForm() {
   const tipo = document.getElementById('tipo').value;
-  const mostrar = tipo === 'normal';
-  document.getElementById('rowHoras').style.display = mostrar ? 'flex' : 'none';
-  document.getElementById('rowComida').style.display = mostrar ? 'flex' : 'none';
-  document.getElementById('rowNocturno').style.display = mostrar ? 'flex' : 'none';
+  const esNormal = tipo === 'normal';
+  const esComp = tipo === 'compensatorio';
+  document.getElementById('rowHoras').style.display = esNormal ? 'flex' : 'none';
+  document.getElementById('rowComida').style.display = esNormal ? 'flex' : 'none';
+  document.getElementById('rowNocturno').style.display = esNormal ? 'flex' : 'none';
+  document.getElementById('rowCompensatorio').style.display = esComp ? 'block' : 'none';
+
+  if (esComp) {
+    const reg = registros[document.getElementById('fecha').value];
+    renderSelectorDiasCompensar(reg && reg.tipo === 'compensatorio' ? (reg.fuentes || []) : []);
+  }
 }
 
 function guardar() {
@@ -754,6 +1073,30 @@ function guardar() {
   if (tipo === 'normal') {
     if (!entrada || !salida) { toast('Ingresa entrada y salida'); return; }
     registros[fecha] = { entrada, salida, comida, nocturno, tipo };
+  } else if (tipo === 'compensatorio') {
+    const objH = parseInt(document.getElementById('compHoras').value || 0, 10);
+    const objM = parseInt(document.getElementById('compMinutos').value || 0, 10);
+    const minutosCompensados = objH * 60 + objM;
+
+    const fuentes = [];
+    document.querySelectorAll('#compDiasList .comp-item').forEach(row => {
+      const chk = row.querySelector('.comp-chk');
+      if (chk && chk.checked) {
+        const h = parseInt(row.querySelector('.comp-in-h').value || 0, 10);
+        const m = parseInt(row.querySelector('.comp-in-m').value || 0, 10);
+        const mins = h * 60 + m;
+        if (mins > 0) {
+          fuentes.push({ fechaOrigen: row.dataset.origen, minutos: mins });
+        }
+      }
+    });
+
+    const sumaFuentes = fuentes.reduce((acc, f) => acc + f.minutos, 0);
+    registros[fecha] = {
+      tipo: 'compensatorio',
+      minutosCompensados: sumaFuentes > 0 ? sumaFuentes : minutosCompensados,
+      fuentes
+    };
   } else {
     registros[fecha] = { tipo };
   }
@@ -763,10 +1106,12 @@ function guardar() {
   setFormFecha(fecha);
   actualizarBalance();
   renderSemana();
+  renderBolsaExtras();
   renderCalendario();
   renderHistorial();
 }
 
+// ==================== VISTA SEMANA ====================
 let semanaOffset = 0;
 
 function renderSemana() {
@@ -779,12 +1124,13 @@ function renderSemana() {
   document.getElementById('semTitulo').textContent =
     fmt(dias[0]) + ' — ' + fmt(dias[6]) + ' ' + dias[0].getFullYear();
 
+  const sys = calcularSistemaCompleto();
   const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   const hoyKey = fechaKey(hoy);
   let html = '';
   let totalSemana = 0;
   let feriados = 0;
-  let compensatorios = 0;
+  let minCompensadosSem = 0;
 
   dias.forEach(d => {
     const key = fechaKey(d);
@@ -797,14 +1143,21 @@ function renderSemana() {
     }
     totalSemana += min;
     if (tipo === 'feriado') feriados++;
-    if (tipo === 'compensatorio') compensatorios++;
+    if (tipo === 'compensatorio') minCompensadosSem += obtenerMinutosCompensados(reg);
 
     const esHoy = key === hoyKey ? ' hoy' : '';
     const tipoClass = (tipo !== 'normal' && reg) ? ' ' + tipo : '';
     const vacio = (!reg || (min === 0 && tipo === 'normal')) ? ' empty' : '';
 
     let horasStr = '—';
+    let subStr = '';
     let badge = '';
+    let extraTag = '';
+
+    if (sys.diasConExtras[key] && sys.diasConExtras[key].extraGenerada > 0) {
+      extraTag = `<span class="dia-extra-tag">+${fmtCorto(sys.diasConExtras[key].extraGenerada)} extra</span>`;
+    }
+
     if (reg) {
       if (tipo === 'estimado') {
         horasStr = '⚠️ Estimado: ' + (reg.horasEstimadas || 0) + 'h';
@@ -815,7 +1168,17 @@ function renderSemana() {
       } else if (tipo === 'feriado') {
         horasStr = '🎉 Feriado';
       } else if (tipo === 'compensatorio') {
-        horasStr = '🏖️ Compensatorio';
+        const mC = obtenerMinutosCompensados(reg);
+        horasStr = `🏖️ Compensatorio (${fmtCorto(mC)})`;
+        if (Array.isArray(reg.fuentes) && reg.fuentes.length > 0) {
+          const detF = reg.fuentes.map(f => {
+            const fd = parseFechaLocal(f.fechaOrigen);
+            return `${fd.getDate()}/${fd.getMonth()+1} (${fmtCorto(f.minutos)})`;
+          }).join(', ');
+          subStr = `<span class="dia-sub">De: ${detF}</span>`;
+        } else {
+          subStr = `<span class="dia-sub" style="color:#fbbf24;">⚠️ Toca para elegir días origen</span>`;
+        }
       } else if (tipo === 'falta') {
         horasStr = '❌ Falta';
       } else if (tipo === 'descanso') {
@@ -825,8 +1188,8 @@ function renderSemana() {
 
     html += `<div class="dia-row${vacio}${esHoy}${tipoClass}" data-key="${key}">
       <div class="dia-nombre">${nombres[d.getDay()]} ${d.getDate()}</div>
-      <div class="dia-horas">${horasStr}${badge}</div>
-      <div class="dia-total">${min > 0 ? fmtHoras(min) : (tipo !== 'normal' && reg ? '' : '—')}</div>
+      <div class="dia-horas">${horasStr}${badge}${subStr}</div>
+      <div class="dia-total">${min > 0 ? fmtHoras(min) + extraTag : (tipo !== 'normal' && reg ? '' : '—')}</div>
     </div>`;
   });
   document.getElementById('semLista').innerHTML = html;
@@ -842,9 +1205,14 @@ function renderSemana() {
     };
   });
 
-  const baseSemana = CONFIG.horasSemanales * 60 - (feriados * CONFIG.horasFeriado * 60);
-  const bancoSemana = totalSemana - baseSemana;
-  const bancoClass = bancoSemana < 0 ? ' neg' : '';
+  const baseSemana = Math.max(0,
+    CONFIG.horasSemanales * 60
+    - (feriados * CONFIG.horasFeriado * 60)
+    - minCompensadosSem
+  );
+  // Si trabajó menos que la base, la empresa completa a 48h (0h al banco, NO resta)
+  const bancoSemana = Math.max(0, totalSemana - baseSemana);
+  const completadoEmpresa = Math.max(0, baseSemana - totalSemana);
 
   document.getElementById('semResumen').innerHTML = `
     <div class="resumen-linea">
@@ -855,17 +1223,76 @@ function renderSemana() {
       <span class="label">🎉 Feriados (${feriados})</span>
       <span class="val" style="color:#fbbf24;">−${fmtHoras(feriados * CONFIG.horasFeriado * 60)}</span>
     </div>` : ''}
+    ${minCompensadosSem > 0 ? `<div class="resumen-linea">
+      <span class="label">🏖️ Cubierto por compensatorio</span>
+      <span class="val" style="color:#60a5fa;">−${fmtHoras(minCompensadosSem)}</span>
+    </div>` : ''}
     <div class="resumen-linea">
-      <span class="label">Base efectiva</span>
+      <span class="label">Base efectiva a trabajar</span>
       <span class="val">${fmtHoras(baseSemana)}</span>
     </div>
-    <div class="resumen-linea total banco${bancoClass}">
-      <span class="label">${bancoSemana >= 0 ? '➡️ Al banco' : '⬅️ Del banco'}</span>
-      <span class="val">${fmtHoras(bancoSemana)}</span>
+    ${completadoEmpresa > 0 && totalSemana > 0 ? `<div class="resumen-linea">
+      <span class="label">🏢 Completado por empresa</span>
+      <span class="val" style="color:#94a3b8;">+${fmtHoras(completadoEmpresa)} (sin descuento)</span>
+    </div>` : ''}
+    <div class="resumen-linea total banco ${bancoSemana === 0 ? 'neutral' : ''}">
+      <span class="label">➡️ Al banco de extras</span>
+      <span class="val">+${fmtHoras(bancoSemana)}</span>
     </div>
   `;
 }
 
+// ==================== VISTA BOLSA DE EXTRAS ====================
+function renderBolsaExtras() {
+  const sys = calcularSistemaCompleto();
+  const cont = document.getElementById('bolsaLista');
+  const keys = Object.keys(sys.diasConExtras).sort().reverse();
+  const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+  if (keys.length === 0) {
+    cont.innerHTML = '<div class="vacio">Aún no hay días con horas extras registradas.</div>';
+    return;
+  }
+
+  let html = '';
+  keys.forEach(k => {
+    const item = sys.diasConExtras[k];
+    const d = item.fecha;
+    const fechaTxt = `${nombres[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+    const agotado = item.disponible <= 0;
+
+    let usosHtml = '';
+    if (item.usos && item.usos.length > 0) {
+      const listaUsos = item.usos.map(u => {
+        const ud = parseFechaLocal(u.fechaComp);
+        return `Compensado el ${nombres[ud.getDay()]} ${ud.getDate()}/${ud.getMonth()+1}/${ud.getFullYear()} (−${fmtHoras(u.minutos)})`;
+      }).join(' · ');
+      usosHtml = `<div class="bolsa-usos">📌 ${listaUsos}</div>`;
+    }
+
+    html += `
+      <div class="bolsa-item">
+        <div class="bolsa-top">
+          <span class="bolsa-fecha">${fechaTxt}</span>
+          <span class="bolsa-disp ${agotado ? 'agotado' : ''}">
+            ${agotado ? 'Agotado (0h 00m)' : 'Disp: ' + fmtHoras(item.disponible)}
+          </span>
+        </div>
+        <div class="bolsa-det">
+          ${item.reg.tipo === 'estimado'
+            ? `Semana estimada (${item.reg.horasEstimadas}h) · Extra generada: <strong>${fmtHoras(item.extraGenerada)}</strong>`
+            : `Horario ${item.reg.entrada} → ${item.reg.salida} (${fmtHoras(item.trabajado)}) · Extra generada: <strong>${fmtHoras(item.extraGenerada)}</strong>`
+          }
+        </div>
+        ${usosHtml}
+      </div>
+    `;
+  });
+
+  cont.innerHTML = html;
+}
+
+// ==================== VISTA CALENDARIO ====================
 let mesOffset = 0;
 
 function renderCalendario() {
@@ -914,9 +1341,10 @@ function renderCalendario() {
 
       const iniSem = inicioSemana(fecha);
       const iniKey = fechaKey(iniSem);
-      if (!semanasDelMes[iniKey]) semanasDelMes[iniKey] = { total: 0, feriados: 0 };
+      if (!semanasDelMes[iniKey]) semanasDelMes[iniKey] = { total: 0, feriados: 0, comp: 0 };
       semanasDelMes[iniKey].total += min;
       if (tipo === 'feriado') semanasDelMes[iniKey].feriados++;
+      if (tipo === 'compensatorio') semanasDelMes[iniKey].comp += obtenerMinutosCompensados(reg);
 
       if (tipo === 'estimado') {
         clase = 'estimado';
@@ -971,20 +1399,21 @@ function renderCalendario() {
   });
 
   const semanasKeys = Object.keys(semanasDelMes);
-  let bancoMes = 0;
+  let extrasMes = 0;
   semanasKeys.forEach(k => {
     const s = semanasDelMes[k];
-    const baseSem = CONFIG.horasSemanales * 60 - (s.feriados * CONFIG.horasFeriado * 60);
-    bancoMes += s.total - baseSem;
+    const baseSem = Math.max(0, CONFIG.horasSemanales * 60 - (s.feriados * CONFIG.horasFeriado * 60) - s.comp);
+    extrasMes += Math.max(0, s.total - baseSem);
   });
 
   document.getElementById('mesResumen').innerHTML = `
     <div class="mes-total-row"><span class="lbl">Total trabajado</span><span class="vl">${fmtHoras(totalMes)}</span></div>
     ${feriadosMes > 0 ? `<div class="mes-total-row"><span class="lbl">🎉 Feriados</span><span class="vl" style="color:#fbbf24;">${feriadosMes}</span></div>` : ''}
-    <div class="mes-total-row banco ${bancoMes < 0 ? 'neg' : ''}"><span class="lbl">Banco del mes</span><span class="vl">${fmtHoras(bancoMes)}</span></div>
+    <div class="mes-total-row banco"><span class="lbl">Extras generadas en el mes</span><span class="vl">+${fmtHoras(extrasMes)}</span></div>
   `;
 }
 
+// ==================== VISTA HISTORIAL Y EXPORTACIONES ====================
 function renderHistorial() {
   const keys = Object.keys(registros).sort().reverse();
   const cont = document.getElementById('histLista');
@@ -1001,6 +1430,7 @@ function renderHistorial() {
     const fechaStr = nombres[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear();
     const min = calcularMinutos(reg);
     let detalle = '';
+    let origenTag = '';
     let totalStr = '';
     const tipo = reg.tipo || 'normal';
 
@@ -1016,11 +1446,21 @@ function renderHistorial() {
       detalle = '🎉 Feriado';
       totalStr = '−8h base';
     } else if (tipo === 'compensatorio') {
-      detalle = '🏖️ Compensatorio';
-      totalStr = '0h';
+      const mC = obtenerMinutosCompensados(reg);
+      detalle = `🏖️ Compensatorio (${fmtHoras(mC)})`;
+      totalStr = `−${fmtHoras(mC)}`;
+      if (Array.isArray(reg.fuentes) && reg.fuentes.length > 0) {
+        const lista = reg.fuentes.map(f => {
+          const fd = parseFechaLocal(f.fechaOrigen);
+          return `${fd.getDate()}/${fd.getMonth()+1}/${fd.getFullYear()} (${fmtCorto(f.minutos)})`;
+        }).join(' + ');
+        origenTag = `<span class="origen-tag">📌 Tomado de: ${lista}</span>`;
+      } else {
+        origenTag = `<span class="origen-tag" style="color:#fbbf24;">⚠️ Sin días origen asignados</span>`;
+      }
     } else if (tipo === 'falta') {
       detalle = '❌ Falta';
-      totalStr = '0h';
+      totalStr = `−${CONFIG.horasPorDiaLibre}h`;
     } else if (tipo === 'descanso') {
       detalle = '😴 Descanso';
       totalStr = '—';
@@ -1030,6 +1470,7 @@ function renderHistorial() {
       <div class="info">
         <div class="fecha">${fechaStr}</div>
         <div class="detalle">${detalle}</div>
+        ${origenTag}
       </div>
       <div class="total">${totalStr}</div>
       <button class="del" data-del="${key}">✕</button>
@@ -1045,6 +1486,7 @@ function renderHistorial() {
         guardarDatos(registros);
         renderHistorial();
         renderSemana();
+        renderBolsaExtras();
         renderCalendario();
         actualizarBalance();
         toast('Eliminado');
@@ -1056,7 +1498,7 @@ function renderHistorial() {
 function exportarCSV() {
   const keys = Object.keys(registros).sort();
   if (keys.length === 0) { toast('No hay datos'); return; }
-  let csv = 'Fecha,Dia,Tipo,Entrada,Salida,Nocturno,Comida,Horas,Minutos\n';
+  let csv = 'Fecha,Dia,Tipo,Entrada,Salida,Nocturno,Comida,Horas,Minutos,Detalle_Compensatorio\n';
   const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   keys.forEach(key => {
     const reg = registros[key];
@@ -1065,7 +1507,15 @@ function exportarCSV() {
     const min = calcularMinutos(reg);
     const h = Math.floor(min / 60);
     const m = min % 60;
-    csv += `${key},${nombres[d.getDay()]},${reg.tipo||'normal'},${reg.entrada||''},${reg.salida||''},${reg.nocturno?'Sí':'No'},${reg.comida===false?'No':'Sí'},${h}:${String(m).padStart(2,'0')},${min}\n`;
+    let detComp = '';
+    if (reg.tipo === 'compensatorio') {
+      const mC = obtenerMinutosCompensados(reg);
+      detComp = `Compensado ${fmtHoras(mC)}`;
+      if (Array.isArray(reg.fuentes) && reg.fuentes.length > 0) {
+        detComp += ' de: ' + reg.fuentes.map(f => `${f.fechaOrigen} (${fmtCorto(f.minutos)})`).join(' / ');
+      }
+    }
+    csv += `${key},${nombres[d.getDay()]},${reg.tipo||'normal'},${reg.entrada||''},${reg.salida||''},${reg.nocturno?'Sí':'No'},${reg.comida===false?'No':'Sí'},${h}:${String(m).padStart(2,'0')},${min},"${detComp}"\n`;
   });
   const blob = new Blob(["\uFEFF"+csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -1081,29 +1531,15 @@ function exportarPDF() {
   const win = window.open('', '_blank');
   if (!win) { toast('Permite ventanas emergentes'); return; }
 
-  const keys = Object.keys(registros).sort();
+  const sys = calcularSistemaCompleto();
   const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
-  const semanas = {};
-  keys.forEach(key => {
-    const reg = registros[key];
-    if (!reg) return;
-    const fecha = parseFechaLocal(key);
-    const ini = inicioSemana(fecha);
-    const iniKey = fechaKey(ini);
-    if (!semanas[iniKey]) semanas[iniKey] = { dias: [], total: 0, feriados: 0 };
-    semanas[iniKey].dias.push({ key, reg, fecha });
-    semanas[iniKey].total += calcularMinutos(reg);
-    if (reg.tipo === 'feriado') semanas[iniKey].feriados++;
-  });
-
-  const iniKeys = Object.keys(semanas).sort();
-  const bancoTotal = calcularBancoTotal();
-
+  const iniKeys = Object.keys(sys.semanas).sort();
   let filasHTML = '';
+
   iniKeys.forEach(iniKey => {
-    const s = semanas[iniKey];
+    const s = sys.semanas[iniKey];
     const ini = parseFechaLocal(iniKey);
     const fin = new Date(ini); fin.setDate(fin.getDate() + 6);
 
@@ -1121,15 +1557,26 @@ function exportarPDF() {
       } else if (tipo === 'normal' && reg.entrada) {
         entrada = reg.entrada;
         salida = reg.salida + (reg.nocturno ? ' 🌙' : '') + (reg.aprox ? ' ~' : '');
-        const min = calcularMinutos(reg);
-        const h = Math.floor(min / 60);
-        const m = min % 60;
+        const h = Math.floor(d.min / 60);
+        const m = d.min % 60;
         horas = h + 'h ' + String(m).padStart(2,'0') + 'm';
         tipoTxt = 'Normal';
+        if (sys.diasConExtras[d.key] && sys.diasConExtras[d.key].extraGenerada > 0) {
+          tipoTxt += ` (+${fmtCorto(sys.diasConExtras[d.key].extraGenerada)} extra)`;
+        }
       } else if (tipo === 'feriado') {
         entrada = '—'; salida = '—'; horas = '—'; tipoTxt = '🎉 Feriado';
       } else if (tipo === 'compensatorio') {
-        entrada = '—'; salida = '—'; horas = '—'; tipoTxt = '🏖️ Compensatorio';
+        const mC = obtenerMinutosCompensados(reg);
+        entrada = '—'; salida = '—'; horas = `−${fmtHoras(mC)}`;
+        tipoTxt = '🏖️ Compensatorio';
+        if (Array.isArray(reg.fuentes) && reg.fuentes.length > 0) {
+          const detF = reg.fuentes.map(f => {
+            const fd = parseFechaLocal(f.fechaOrigen);
+            return `${fd.getDate()}/${fd.getMonth()+1}/${fd.getFullYear()} (${fmtCorto(f.minutos)})`;
+          }).join(', ');
+          tipoTxt += ` — Tomado de: ${detF}`;
+        }
       } else if (tipo === 'falta') {
         entrada = '—'; salida = '—'; horas = '—'; tipoTxt = '❌ Falta';
       } else if (tipo === 'descanso') {
@@ -1145,13 +1592,10 @@ function exportarPDF() {
       </tr>`;
     });
 
-    const baseSem = CONFIG.horasSemanales * 60 - (s.feriados * CONFIG.horasFeriado * 60);
-    const bancoSem = s.total - baseSem;
-
     filasHTML += `<tr class="resumen-sem">
-      <td colspan="3" style="text-align:right;font-weight:bold;">Total semana:</td>
-      <td style="font-weight:bold;">${fmtHoras(s.total)}</td>
-      <td style="font-weight:bold;color:${bancoSem >= 0 ? 'green' : 'red'};">${fmtHoras(bancoSem)}</td>
+      <td colspan="3" style="text-align:right;font-weight:bold;">Total trabajado: ${fmtHoras(s.totalTrabajado)} | Base efectiva: ${fmtHoras(s.baseEfectiva)}</td>
+      <td style="font-weight:bold;">Extra semana:</td>
+      <td style="font-weight:bold;color:${s.extraSemana > 0 ? 'green' : '#555'};">+${fmtHoras(s.extraSemana)}</td>
     </tr>`;
   });
 
@@ -1191,7 +1635,7 @@ function exportarPDF() {
   <button onclick="window.close()">✕ Cerrar</button>
 </div>
 
-<h1>REPORTE DE HORAS TRABAJADAS</h1>
+<h1>REPORTE DE HORAS TRABAJADAS Y COMPENSACIONES</h1>
 <div class="info">
   <strong>${CONFIG.nombre}</strong>
   ${CONFIG.empresa} — ${CONFIG.area}
@@ -1201,11 +1645,11 @@ function exportarPDF() {
 <table>
   <thead>
     <tr>
-      <th style="width:20%;">Fecha</th>
-      <th style="width:15%;">Entrada</th>
-      <th style="width:15%;">Salida</th>
-      <th style="width:20%;">Horas</th>
-      <th style="width:30%;">Tipo</th>
+      <th style="width:16%;">Fecha</th>
+      <th style="width:12%;">Entrada</th>
+      <th style="width:12%;">Salida</th>
+      <th style="width:16%;">Horas</th>
+      <th style="width:44%;">Detalle / Justificación</th>
     </tr>
   </thead>
   <tbody>
@@ -1216,12 +1660,20 @@ function exportarPDF() {
 <div class="totales">
   <table>
     <tr>
-      <td><strong>Banco total acumulado:</strong></td>
-      <td style="color:${bancoTotal >= 0 ? 'green' : 'red'};font-weight:bold;">${fmtHoras(bancoTotal)}</td>
+      <td><strong>Total extras generadas:</strong></td>
+      <td>+${fmtHoras(sys.totalGenerado)}</td>
+    </tr>
+    <tr>
+      <td><strong>Total horas compensadas:</strong></td>
+      <td>−${fmtHoras(sys.totalCompensado)}</td>
+    </tr>
+    <tr>
+      <td><strong>Banco disponible actual:</strong></td>
+      <td style="color:${sys.saldoDisponible >= 0 ? 'green' : 'red'};font-weight:bold;">${fmtHoras(sys.saldoDisponible)}</td>
     </tr>
     <tr>
       <td><strong>Equivalencia en días libres:</strong></td>
-      <td>${(bancoTotal/60/CONFIG.horasPorDiaLibre).toFixed(2)} días (${CONFIG.horasPorDiaLibre}h por día)</td>
+      <td>${(sys.saldoDisponible/60/CONFIG.horasPorDiaLibre).toFixed(2)} días (${CONFIG.horasPorDiaLibre}h por día)</td>
     </tr>
   </table>
 </div>
@@ -1239,31 +1691,20 @@ function exportarPDF() {
 }
 
 function copiarResumenSemanal() {
-  const semanas = {};
-  for (const key in registros) {
-    const reg = registros[key];
-    if (!reg) continue;
-    const fecha = parseFechaLocal(key);
-    const ini = inicioSemana(fecha);
-    const iniKey = fechaKey(ini);
-    if (!semanas[iniKey]) semanas[iniKey] = { total: 0, feriados: 0, dias: [] };
-    semanas[iniKey].dias.push({ key, reg, min: calcularMinutos(reg) });
-    semanas[iniKey].total += calcularMinutos(reg);
-    if (reg.tipo === 'feriado') semanas[iniKey].feriados++;
-  }
-  const iniKeys = Object.keys(semanas).sort();
+  const sys = calcularSistemaCompleto();
+  const iniKeys = Object.keys(sys.semanas).sort();
   const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   let txt = 'RESUMEN SEMANAL DE HORAS\n';
   txt += CONFIG.nombre + '\n';
   txt += CONFIG.empresa + ' - ' + CONFIG.area + '\n\n';
 
   iniKeys.forEach(iniKey => {
-    const s = semanas[iniKey];
+    const s = sys.semanas[iniKey];
     const ini = parseFechaLocal(iniKey);
     const fin = new Date(ini); fin.setDate(fin.getDate() + 6);
     txt += `Semana del ${ini.getDate()}/${ini.getMonth()+1} al ${fin.getDate()}/${fin.getMonth()+1}:\n`;
     s.dias.sort((a,b) => a.key.localeCompare(b.key)).forEach(d => {
-      const fecha = parseFechaLocal(d.key);
+      const fecha = d.fecha;
       const tipo = d.reg.tipo || 'normal';
       if (tipo === 'estimado') {
         txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: ⚠️ Estimado ${d.reg.horasEstimadas}h\n`;
@@ -1272,19 +1713,25 @@ function copiarResumenSemanal() {
       } else if (tipo === 'feriado') {
         txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: 🎉 FERIADO\n`;
       } else if (tipo === 'compensatorio') {
-        txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: 🏖️ COMPENSATORIO\n`;
+        const mC = obtenerMinutosCompensados(d.reg);
+        let fTxt = '';
+        if (Array.isArray(d.reg.fuentes) && d.reg.fuentes.length > 0) {
+          fTxt = ' [De: ' + d.reg.fuentes.map(f => {
+            const fd = parseFechaLocal(f.fechaOrigen);
+            return `${fd.getDate()}/${fd.getMonth()+1} (${fmtCorto(f.minutos)})`;
+          }).join(', ') + ']';
+        }
+        txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: 🏖️ COMPENSATORIO (${fmtHoras(mC)})${fTxt}\n`;
       } else if (tipo === 'falta') {
         txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: ❌ FALTA\n`;
       } else if (tipo === 'descanso') {
         txt += `  ${nombres[fecha.getDay()]} ${fecha.getDate()}: 😴 Descanso\n`;
       }
     });
-    const baseSem = CONFIG.horasSemanales * 60 - (s.feriados * CONFIG.horasFeriado * 60);
-    const banco = s.total - baseSem;
-    txt += `  Total: ${fmtHoras(s.total)} | Base: ${fmtHoras(baseSem)} | Banco: ${fmtHoras(banco)}\n\n`;
+    txt += `  Total: ${fmtHoras(s.totalTrabajado)} | Base: ${fmtHoras(s.baseEfectiva)} | Al banco: +${fmtHoras(s.extraSemana)}\n\n`;
   });
-  const bancoTotal = calcularBancoTotal();
-  txt += `BANCO TOTAL: ${fmtHoras(bancoTotal)}\n`;
+  txt += `GENERADO: +${fmtHoras(sys.totalGenerado)} | COMPENSADO: -${fmtHoras(sys.totalCompensado)}\n`;
+  txt += `BANCO DISPONIBLE: ${fmtHoras(sys.saldoDisponible)}\n`;
 
   navigator.clipboard.writeText(txt).then(() => toast('✅ Resumen copiado')).catch(() => {
     const ta = document.createElement('textarea');
@@ -1311,6 +1758,7 @@ function importarJSON() {
     guardarDatos(registros);
     renderHistorial();
     renderSemana();
+    renderBolsaExtras();
     renderCalendario();
     actualizarBalance();
     toast('✅ ' + count + ' registros importados');
@@ -1345,11 +1793,13 @@ function guardarFormConfig() {
   document.getElementById('headerSub').textContent = CONFIG.nombre + (CONFIG.empresa ? ' · ' + CONFIG.empresa + (CONFIG.area ? ' - ' + CONFIG.area : '') : '');
   actualizarBalance();
   renderSemana();
+  renderBolsaExtras();
   renderCalendario();
   renderHistorial();
   toast('✅ Configuración guardada');
 }
 
+// ==================== EVENTOS ====================
 document.querySelectorAll('.tabs button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
@@ -1357,6 +1807,7 @@ document.querySelectorAll('.tabs button').forEach(b => {
     b.classList.add('active');
     document.getElementById('tab-' + b.dataset.tab).classList.add('active');
     if (b.dataset.tab === 'semana') renderSemana();
+    if (b.dataset.tab === 'bolsa') renderBolsaExtras();
     if (b.dataset.tab === 'calendario') renderCalendario();
     if (b.dataset.tab === 'historial') renderHistorial();
     if (b.dataset.tab === 'config') cargarFormConfig();
@@ -1365,6 +1816,8 @@ document.querySelectorAll('.tabs button').forEach(b => {
 
 document.getElementById('btnGuardar').onclick = guardar;
 document.getElementById('tipo').onchange = actualizarVisibilidadForm;
+document.getElementById('compHoras').oninput = actualizarContadorCompensar;
+document.getElementById('compMinutos').oninput = actualizarContadorCompensar;
 document.getElementById('btnCancelar').onclick = () => setFormFecha(fechaKey(new Date()));
 document.getElementById('fecha').onchange = (e) => setFormFecha(e.target.value);
 
@@ -1390,6 +1843,7 @@ document.getElementById('btnResetConfig').onclick = () => {
   document.getElementById('headerSub').textContent = CONFIG.nombre + ' · ' + CONFIG.empresa + ' - ' + CONFIG.area;
   actualizarBalance();
   renderSemana();
+  renderBolsaExtras();
   renderCalendario();
   renderHistorial();
   toast('Configuración restaurada');
@@ -1401,17 +1855,20 @@ document.getElementById('btnBorrarTodo').onclick = () => {
     guardarDatos(registros);
     renderHistorial();
     renderSemana();
+    renderBolsaExtras();
     renderCalendario();
     actualizarBalance();
     toast('Todo borrado');
   }
 };
 
+// Inicialización
 document.getElementById('fecha').value = fechaKey(new Date());
 setFormFecha(fechaKey(new Date()));
 document.getElementById('headerSub').textContent = CONFIG.nombre + (CONFIG.empresa ? ' · ' + CONFIG.empresa + (CONFIG.area ? ' - ' + CONFIG.area : '') : '');
 actualizarBalance();
 renderSemana();
+renderBolsaExtras();
 renderCalendario();
 renderHistorial();
 
